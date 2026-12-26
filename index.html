@@ -1,342 +1,712 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ranjan Ravindra Mamadapur | Developer Portfolio</title>
-    
+    <title>Ranjan Ravindra Mamadapur | Media Lead, Video Editor &amp; Developer</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- GSAP -->
+
+    <!-- GSAP & Plugins -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
-    
-    <!-- FontAwesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    
-    <!-- Google Fonts: Space Grotesk (Headings), JetBrains Mono (Tech Accents), Inter (Body) -->
+
+    <!-- FontAwesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Tailwind Config aligned to GDG on Campus Brand Guidelines -->
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        deepDark: '#050505',
-                        darkBg: '#0a0a0c',
-                        neonCyan: '#00ffff',
-                        neonBlue: '#0066ff'
+                        // GDG Core Colors
+                        gBlue: '#4285f4',
+                        gGreen: '#34a853',
+                        gYellow: '#f9ab00',
+                        gRed: '#ea4335',
+                        // GDG Halftones
+                        gBlueHalf: '#57caff',
+                        gGreenHalf: '#5cdb6d',
+                        gYellowHalf: '#ffd427',
+                        gRedHalf: '#ff7daf',
+                        // GDG Pastels
+                        gBluePastel: '#c3ecf6',
+                        gGreenPastel: '#ccf6c5',
+                        gYellowPastel: '#ffe7a5',
+                        gRedPastel: '#f8d8d8',
+                        // GDG Grayscale
+                        gOffWhite: '#f0f0f0',
+                        gBlack: '#1e1e1e',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                        display: ['Space Grotesk', 'sans-serif']
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
                     }
                 }
             }
         }
     </script>
 
-    <style>
-        body { 
-            background-color: #050505;
-            color: #e2e8f0;
-            overflow-x: hidden;
-            /* Prevent scrolling during loader */
-            overflow-y: hidden; 
-        }
-
-        /* Animated Subtle Grid Background */
-        .bg-grid {
-            position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background-size: 50px 50px;
-            background-image: 
-                linear-gradient(to right, rgba(0, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
-            z-index: 0;
-            pointer-events: none;
-            transform-origin: center;
-            animation: rotateGrid 120s linear infinite;
-        }
-
-        @keyframes rotateGrid {
-            0% { transform: rotate(0deg) translateY(0); }
-            100% { transform: rotate(360deg) translateY(50px); }
-        }
-
-        /* Tech Glassmorphism Panels */
-        .tech-glass { 
-            background: linear-gradient(145deg, rgba(15, 20, 25, 0.8), rgba(5, 10, 15, 0.9));
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 255, 255, 0.1);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 255, 255, 0.02);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .tech-glass::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 50%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.05), transparent);
-            transition: all 0.5s ease;
-            transform: skewX(-20deg);
-        }
-
-        .tech-glass:hover {
-            border-color: rgba(0, 255, 255, 0.5);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 255, 0.15);
-            transform: translateY(-8px) scale(1.02);
-        }
-        
-        .tech-glass:hover::before {
-            left: 200%;
-        }
-
-        /* Neon Text Glow */
-        .neon-text {
-            color: #00ffff;
-            text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
-        }
-
-        /* Terminal Cursor */
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            height: 1.2em;
-            background-color: #00ffff;
-            animation: blink 1s step-end infinite;
-            vertical-align: middle;
-            margin-left: 4px;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: #1a2a3a; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #00ffff; }
-
-        .gradient-text {
-            background: linear-gradient(to right, #ffffff, #88ccff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-    </style>
+    <!-- External Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="antialiased selection:bg-neonCyan/30 selection:text-white relative">
+<body class="antialiased selection:bg-gBlue/30 selection:text-gBluePastel relative">
 
-    <!-- Terminal Loading Screen -->
-    <div id="loader" class="fixed inset-0 z-50 flex flex-col items-start justify-center bg-deepDark p-8 md:p-20 font-mono text-green-400 md:text-lg">
-        <div class="max-w-3xl w-full">
-            <div id="term-1" class="opacity-0 mb-2">> System initialization...</div>
-            <div id="term-2" class="opacity-0 mb-2">> Loading dependencies [Tailwind, GSAP, Fonts]... <span class="text-neonCyan">OK</span></div>
-            <div id="term-3" class="opacity-0 mb-2">> Fetching user profile: <span class="text-white">Ranjan Ravindra Mamadapur</span>...</div>
-            <div id="term-4" class="opacity-0 mb-2">> Bypassing security protocols... <span class="text-neonCyan">ACCESS GRANTED</span></div>
-            <div id="term-5" class="opacity-0 mt-6 text-xl md:text-3xl text-neonCyan font-bold">
-                <span id="term-typewriter"></span><span class="cursor"></span>
+    <!-- ========================================== -->
+    <!-- REUSABLE BRAND SVG SYMBOL (GDG)            -->
+    <!-- ========================================== -->
+    <svg class="hidden" aria-hidden="true">
+        <defs>
+            <mask id="gdg-cut-blue">
+                <rect x="0" y="0" width="180" height="100" fill="white"/>
+                <line x1="34" y1="50" x2="72" y2="76" stroke="black" stroke-width="30" stroke-linecap="round"/>
+            </mask>
+            <mask id="gdg-cut-green">
+                <rect x="0" y="0" width="180" height="100" fill="white"/>
+                <line x1="108" y1="24" x2="146" y2="50" stroke="black" stroke-width="30" stroke-linecap="round"/>
+            </mask>
+
+            <symbol id="gdg-mark" viewBox="0 0 180 100">
+                <line x1="34" y1="50" x2="72" y2="24" stroke="#ea4335" stroke-width="24" stroke-linecap="round" mask="url(#gdg-cut-blue)"/>
+                <line x1="34" y1="50" x2="72" y2="76" stroke="#4285f4" stroke-width="24" stroke-linecap="round"/>
+                <line x1="146" y1="50" x2="108" y2="76" stroke="#f9ab00" stroke-width="24" stroke-linecap="round" mask="url(#gdg-cut-green)"/>
+                <line x1="108" y1="24" x2="146" y2="50" stroke="#34a853" stroke-width="24" stroke-linecap="round"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ========================================== -->
+    <!-- NLE RENDER / IDE COMPILE PRELOADER         -->
+    <!-- ========================================== -->
+    <div id="loader" class="loader-screen">
+        <div class="google-4color-bar loader-top-stripe"></div>
+
+        <div class="vf-corner vf-tl"></div>
+        <div class="vf-corner vf-tr"></div>
+        <div class="vf-corner vf-bl"></div>
+        <div class="vf-corner vf-br"></div>
+
+        <div class="loader-meta-top">
+            <span class="flex items-center gap-2 font-mono text-xs text-gRedHalf">
+                <span class="rec-dot"></span> REC // BUILD_SEQUENCE
+            </span>
+            <button id="skip-loader" class="skip-btn">
+                Skip Intro <i class="fa-solid fa-forward-step text-[10px]"></i>
+            </button>
+        </div>
+
+        <div class="max-w-md w-full flex flex-col items-center text-center relative z-10">
+            <div class="relative flex items-center justify-center h-28 mb-4">
+                <svg id="gdg-logo-svg" class="w-40 h-24" aria-label="Google Developer Group Logo">
+                    <use href="#gdg-mark"/>
+                </svg>
             </div>
-            <div id="loader-bar-container" class="w-full h-1 bg-gray-800 mt-8 rounded-full overflow-hidden opacity-0">
-                <div id="loader-bar" class="h-full bg-neonCyan w-0 shadow-[0_0_10px_#00ffff]"></div>
+
+            <div class="eq-bars mb-5" id="google-eq">
+                <span class="eq-bar bg-gBlue"></span>
+                <span class="eq-bar bg-gBlueHalf"></span>
+                <span class="eq-bar bg-gRed"></span>
+                <span class="eq-bar bg-gRedHalf"></span>
+                <span class="eq-bar bg-gYellow"></span>
+                <span class="eq-bar bg-gYellowHalf"></span>
+                <span class="eq-bar bg-gGreen"></span>
+                <span class="eq-bar bg-gGreenHalf"></span>
+            </div>
+
+            <div class="font-mono text-2xl sm:text-3xl font-bold tracking-widest text-white mb-2" id="loader-timecode">
+                00:00:00:00
+            </div>
+
+            <div class="font-display font-bold text-base md:text-lg text-gOffWhite mb-1 tracking-tight min-h-[26px]" id="loader-title">
+                Compiling Portfolio Timeline
+            </div>
+            <div class="font-mono text-xs text-gray-400 min-h-[20px]">
+                <span id="loader-status">Mounting GDGoC REVA media assets...</span>
+            </div>
+
+            <div class="w-64 sm:w-80 h-2 bg-white/10 rounded-full overflow-hidden mt-5 p-[2px] border border-white/10">
+                <div id="loader-bar" class="h-full w-0 rounded-full google-gradient-line"></div>
+            </div>
+
+            <div class="mt-7 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-gray-400">
+                <span class="w-2 h-2 rounded-full bg-gGreenHalf animate-pulse"></span>
+                ranjan.dev // 4K • 60FPS • GDGoC Edition
             </div>
         </div>
     </div>
 
-    <!-- Animated Background -->
-    <div class="bg-grid"></div>
+    <!-- ========================================== -->
+    <!-- AMBIENT BACKGROUND, SCANLINES & GRID       -->
+    <!-- ========================================== -->
+    <div class="google-grid-bg"></div>
+    <div class="film-grain"></div>
+    <div class="ambient-blob blob-blue float-blob-1"></div>
+    <div class="ambient-blob blob-red float-blob-2"></div>
+    <div class="ambient-blob blob-green float-blob-1"></div>
 
-    <!-- Main Content Wrapper -->
-    <main class="relative z-10">
-
-        <!-- Hero Section -->
-        <section class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative pt-12 overflow-hidden">
-            <!-- Decorative floating background elements -->
-            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-neonCyan/5 rounded-full blur-[100px] pointer-events-none float-anim"></div>
-            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-neonBlue/5 rounded-full blur-[120px] pointer-events-none float-anim-delayed"></div>
-
-            <div class="hero-content max-w-4xl opacity-0 flex flex-col items-center">
-                <div class="font-mono text-neonCyan mb-4 tracking-widest text-sm md:text-base border border-neonCyan/30 rounded-full px-4 py-1 bg-neonCyan/5">
-                    <i class="fa-solid fa-terminal mr-2"></i>Hello World!
+    <!-- ========================================== -->
+    <!-- STICKY MATERIAL 3 + IDE NAVBAR             -->
+    <!-- ========================================== -->
+    <header class="fixed top-4 left-0 right-0 z-40 px-4 md:px-8">
+        <nav class="max-w-5xl mx-auto m3-card rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between border border-white/10">
+            <a href="#about" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-gBlue/10 border border-gBlue/30 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <svg class="w-7 h-4" aria-hidden="true">
+                        <use href="#gdg-mark"/>
+                    </svg>
                 </div>
-                
-                <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 tracking-tight gradient-text drop-shadow-2xl">
-                    Ranjan Ravindra<br/>Mamadapur
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-sm tracking-tight leading-none">Ranjan Mamadapur</span>
+                    <span class="font-mono text-[10px] text-gBlueHalf mt-0.5">Media Team Lead • GDGoC REVA</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 font-mono text-xs font-medium">
+                <a href="#about" class="nav-pill hover:bg-gBlue/15 hover:text-gBlueHalf">01.Overview</a>
+                <a href="#skills" class="nav-pill hover:bg-gRed/15 hover:text-gRedHalf">02.Skills</a>
+                <a href="#edits" class="nav-pill hover:bg-gRed/15 hover:text-gRedHalf">03.Cuts</a>
+                <a href="#experience" class="nav-pill hover:bg-gYellow/15 hover:text-gYellowHalf">04.Timeline</a>
+                <a href="#education" class="nav-pill hover:bg-gGreen/15 hover:text-gGreenHalf">05.Education</a>
+                <a href="#contact" class="nav-pill hover:bg-gBlue/15 hover:text-gBlueHalf">06.Contact</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" aria-label="Toggle Light/Dark Theme" title="Switch Theme" class="w-9 h-9 rounded-full flex items-center justify-center border border-gray-500/20 hover:border-gBlue/50 hover:bg-gBlue/10 transition-all text-sm">
+                    <i id="theme-icon" class="fa-solid fa-sun text-gYellowHalf"></i>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gBlue hover:bg-blue-600 text-white font-display text-xs font-semibold transition-all shadow-md shadow-gBlue/25">
+                    <span>Connect</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN PORTFOLIO CONTENT                     -->
+    <!-- ========================================== -->
+    <main class="relative z-10 pb-20">
+
+        <!-- ====================================== -->
+        <!-- SCENE 01: HERO SECTION (VIEWFINDER UI) -->
+        <!-- ====================================== -->
+        <section id="about" data-scene="SCENE 01 // OVERVIEW" class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative pt-28 pb-16">
+            <div class="hero-content max-w-4xl w-full opacity-0 flex flex-col items-center relative p-6 sm:p-10 rounded-3xl viewfinder-frame">
+                <span class="vf-bracket vf-b-tl"></span>
+                <span class="vf-bracket vf-b-tr"></span>
+                <span class="vf-bracket vf-b-bl"></span>
+                <span class="vf-bracket vf-b-br"></span>
+
+                <div class="w-full flex items-center justify-between text-[10px] sm:text-xs font-mono text-gray-400 mb-6 px-1">
+                    <span class="flex items-center gap-2">
+                        <span class="rec-dot"></span>
+                        <span class="text-gRedHalf font-semibold">REC</span>
+                        <span class="hidden sm:inline">• 4K 60FPS • LOG-C</span>
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <span class="text-gGreenHalf">main*</span>
+                        <span>•</span>
+                        <span>UTF-8</span>
+                        <span class="hidden sm:inline">• BENGALURU, IN</span>
+                    </span>
+                </div>
+
+                <a href="#experience" class="group inline-flex items-center gap-3 px-4 py-2 rounded-full m3-card gdg-badge-glow mb-6 hover:scale-[1.02] transition-all">
+                    <svg class="w-8 h-5 shrink-0" aria-hidden="true">
+                        <use href="#gdg-mark"/>
+                    </svg>
+                    <span class="font-mono text-xs sm:text-sm font-medium text-left">
+                        <span class="font-bold text-gBlue dark:text-gBlueHalf">Google Developer Group</span>
+                        <span class="opacity-70"> On Campus • REVA University</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+
+                <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold mb-5 tracking-tight leading-[1.06] glitch-hover" data-text="Ranjan Ravindra Mamadapur">
+                    Ranjan Ravindra<br/>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-gBlue via-gRed to-gYellow">
+                        Mamadapur
+                    </span>
                 </h1>
-                
-                <p class="font-mono text-lg md:text-2xl text-gray-300 mb-8 flex items-center justify-center gap-2 flex-wrap">
-                    <span class="text-neonCyan">&lt;</span>
-                    Social Media Team Lead @OSCode_Community 
-                    <span class="text-neonCyan">/&gt;</span>
-                    <span class="hidden md:inline text-gray-600">|</span>
-                    <span class="text-neonCyan">{</span> Programming Engineer <span class="text-neonCyan">}</span>
-                </p>
-                
-                <p class="font-sans text-base md:text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                    B.Tech Computer Science student at REVA University blending technical problem-solving with creative storytelling. Freelance Video Editor & Designer transforming ideas into compelling visual content.
-                </p>
-                
-                <div class="flex gap-4 justify-center flex-wrap">
-                    <a href="#experience" class="px-8 py-3 bg-neonCyan/10 hover:bg-neonCyan/20 border border-neonCyan/50 hover:border-neonCyan text-neonCyan rounded-md font-mono font-bold transition-all shadow-[0_0_15px_rgba(0,255,255,0.1)] hover:shadow-[0_0_25px_rgba(0,255,255,0.3)]">
-                        <i class="fa-solid fa-code-branch mr-2"></i>View_Experience
+
+                <div class="terminal-pill mb-6">
+                    <span class="text-gGreenHalf font-bold">&gt;_</span>
+                    <span id="role-typer" class="font-mono text-xs sm:text-sm md:text-base font-semibold">Media Team Lead @ GDGoC REVA</span>
+                    <span class="terminal-cursor"></span>
+                </div>
+
+                <div class="font-mono text-xs sm:text-sm mb-7 flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                    <span class="role-chip chip-blue">
+                        <i class="fa-solid fa-clapperboard text-xs"></i> Media Team Lead @ GDGoC
+                    </span>
+                    <a href="#contact-github" class="role-chip chip-green hover:scale-[1.03] transition-transform">
+                        <i class="fa-brands fa-github text-xs"></i> Code • C, Python, Java
                     </a>
-                    <a href="#contact" class="px-8 py-3 bg-transparent border border-gray-600 hover:border-gray-300 text-gray-300 hover:text-white rounded-md font-mono transition-all">
-                        <i class="fa-solid fa-envelope mr-2"></i>Init_Contact
+                    <a href="#edits" class="role-chip chip-yellow hover:scale-[1.03] transition-transform">
+                        <i class="fa-solid fa-film text-xs"></i> Edits &amp; Design
                     </a>
                 </div>
-            </div>
-            
-            <!-- Scroll Indicator -->
-            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center opacity-50 scroll-indicator">
-                <span class="font-mono text-xs mb-2 text-neonCyan">SCROLL</span>
-                <div class="w-[1px] h-12 bg-gradient-to-b from-neonCyan to-transparent"></div>
+
+                <!-- Tightened Bio -->
+                <p class="font-sans text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-9 leading-relaxed">
+                    B.Tech CSE student at <span class="font-semibold text-gray-900 dark:text-white">REVA University</span> shipping event films, community campaigns, and code. Currently leading media at <span class="font-semibold text-gBlue dark:text-gBlueHalf">GDGoC REVA</span> after serving as Social Media Team Lead at <span class="font-semibold text-gBlueHalf">OS Code Community</span>.
+                </p>
+
+                <div class="flex gap-4 justify-center flex-wrap mb-10">
+                    <a href="#experience" class="px-7 py-3.5 bg-gBlue hover:bg-blue-600 text-white rounded-full font-display font-semibold text-sm transition-all shadow-lg shadow-gBlue/25 hover:shadow-gBlue/40 flex items-center gap-2.5">
+                        <i class="fa-solid fa-play text-xs"></i> Play Timeline
+                    </a>
+                    <a href="#edits" class="px-7 py-3.5 m3-card hover:border-gRed/60 rounded-full font-display font-semibold text-sm transition-all flex items-center gap-2.5">
+                        <i class="fa-solid fa-film text-gRedHalf"></i> Watch Edits Reel
+                    </a>
+                    <a href="#contact" class="px-7 py-3.5 m3-card hover:border-gGreen/60 rounded-full font-display font-semibold text-sm transition-all flex items-center gap-2.5">
+                        <i class="fa-regular fa-paper-plane text-gGreenHalf"></i> Get In Touch
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-3xl pt-5 border-t border-gray-500/15">
+                    <div class="m3-card p-3.5 rounded-2xl text-center border-t-2 border-t-gBlue">
+                        <div class="font-display font-extrabold text-base sm:text-lg text-gBlue dark:text-gBlueHalf">Media Lead</div>
+                        <div class="font-mono text-[11px] text-gray-500 dark:text-gray-400">GDGoC REVA</div>
+                    </div>
+                    <div class="m3-card p-3.5 rounded-2xl text-center border-t-2 border-t-gRed">
+                        <div class="font-display font-extrabold text-base sm:text-lg text-gRed dark:text-gRedHalf">B.Tech CSE</div>
+                        <div class="font-mono text-[11px] text-gray-500 dark:text-gray-400">REVA Univ '29</div>
+                    </div>
+                    <div class="m3-card p-3.5 rounded-2xl text-center border-t-2 border-t-gYellow">
+    <div class="font-display font-extrabold text-base sm:text-lg text-gYellow dark:text-gYellowHalf">Freelance</div>
+    <div class="font-mono text-[11px] text-gray-500 dark:text-gray-400">Editor &amp; Designer</div>
+</div>
+
+                    <div class="m3-card p-3.5 rounded-2xl text-center border-t-2 border-t-gGreen">
+                        <div class="font-display font-extrabold text-base sm:text-lg text-gGreen dark:text-gGreenHalf">Bengaluru</div>
+                        <div class="font-mono text-[11px] text-gray-500 dark:text-gray-400">Karnataka, IN</div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Skills Section -->
-        <section class="py-24 px-4 md:px-20 relative">
+        <!-- ====================================== -->
+        <!-- SCENE 02: SKILLS & CRAFT (4-COLOR M3)  -->
+        <!-- ====================================== -->
+        <section id="skills" data-scene="SCENE 02 // SKILLS & CRAFT" class="py-24 px-4 md:px-16 relative">
             <div class="max-w-6xl mx-auto">
-                <div class="flex items-center gap-4 mb-12 justify-center section-title opacity-0">
-                    <div class="h-[1px] w-12 bg-neonCyan/50"></div>
-                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white">
-                        <span class="text-neonCyan">./</span>Top_Skills
+                <div class="flex flex-col items-center text-center mb-16 section-title opacity-0">
+                    <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-gBlue dark:text-gBlueHalf bg-gBlue/10 px-3.5 py-1 rounded-full mb-3 border border-gBlue/25">
+                        <span class="keyframe-diamond bg-gBlue"></span> Core Capabilities
+                    </div>
+                    <h2 class="font-display text-3xl md:text-4xl font-extrabold tracking-tight">
+                        Top Skills &amp; Craft
                     </h2>
-                    <div class="h-[1px] w-12 bg-neonCyan/50"></div>
+                    <div class="w-24 h-1 rounded-full google-gradient-line mt-4"></div>
                 </div>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-                    <div class="skill-card tech-glass p-8 rounded-xl text-center opacity-0 group">
-                        <div class="w-16 h-16 mx-auto bg-deepDark border border-neonCyan/20 rounded-full flex items-center justify-center mb-6 group-hover:border-neonCyan transition-colors duration-300 shadow-[0_0_15px_rgba(0,255,255,0.05)] group-hover:shadow-[0_0_20px_rgba(0,255,255,0.2)]">
-                            <i class="fa-solid fa-code text-2xl text-neonCyan"></i>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- Skill 1: Google Blue (Redirects to GitHub in Footer) -->
+                    <a href="#contact-github" class="skill-card m3-card hover-blue p-7 rounded-3xl text-left opacity-0 group border-t-4 border-t-gBlue block">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 bg-gBlue/10 border border-gBlue/30 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-code text-2xl text-gBlue dark:text-gBlueHalf"></i>
+                            </div>
+                            <span class="font-mono text-[10px] text-gray-500">CH 01</span>
                         </div>
-                        <h3 class="font-display font-bold text-white tracking-wide text-lg">Software Dev</h3>
-                        <p class="font-mono text-xs text-gray-500 mt-2">Logic & Architecture</p>
-                    </div>
-                    
-                    <div class="skill-card tech-glass p-8 rounded-xl text-center opacity-0 group">
-                        <div class="w-16 h-16 mx-auto bg-deepDark border border-neonCyan/20 rounded-full flex items-center justify-center mb-6 group-hover:border-neonCyan transition-colors duration-300 shadow-[0_0_15px_rgba(0,255,255,0.05)] group-hover:shadow-[0_0_20px_rgba(0,255,255,0.2)]">
-                            <i class="fa-solid fa-pen-nib text-2xl text-neonCyan"></i>
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-gBlue dark:text-gBlueHalf font-semibold">Programming</span>
+                        <h3 class="font-display font-bold text-xl mt-1 mb-2">Software Dev</h3>
+                        <p class="font-sans text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
+                            Languages studied: C, Python, and Java—paired with HTML5, React, and DBMS coursework.
+                        </p>
+                        <div class="font-mono text-xs text-gBlue dark:text-gBlueHalf flex items-center gap-1.5">
+                            <span>View GitHub below</span>
+                            <i class="fa-solid fa-arrow-down text-[10px] group-hover:translate-y-1 transition-transform"></i>
                         </div>
-                        <h3 class="font-display font-bold text-white tracking-wide text-lg">Graphic Design</h3>
-                        <p class="font-mono text-xs text-gray-500 mt-2">Visual Communication</p>
-                    </div>
-                    
-                    <div class="skill-card tech-glass p-8 rounded-xl text-center opacity-0 group">
-                        <div class="w-16 h-16 mx-auto bg-deepDark border border-neonCyan/20 rounded-full flex items-center justify-center mb-6 group-hover:border-neonCyan transition-colors duration-300 shadow-[0_0_15px_rgba(0,255,255,0.05)] group-hover:shadow-[0_0_20px_rgba(0,255,255,0.2)]">
-                            <i class="fa-solid fa-image text-2xl text-neonCyan"></i>
+                    </a>
+
+                    <!-- Skill 2: Google Red (Cinematography & Video Editing) -->
+                    <a href="#edits" class="skill-card m3-card hover-red p-7 rounded-3xl text-left opacity-0 group border-t-4 border-t-gRed block">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 bg-gRed/10 border border-gRed/30 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-video text-2xl text-gRed dark:text-gRedHalf"></i>
+                            </div>
+                            <span class="font-mono text-[10px] text-gray-500">CH 02</span>
                         </div>
-                        <h3 class="font-display font-bold text-white tracking-wide text-lg">Poster Design</h3>
-                        <p class="font-mono text-xs text-gray-500 mt-2">Event Branding</p>
-                    </div>
-                    
-                    <div class="skill-card tech-glass p-8 rounded-xl text-center opacity-0 group">
-                        <div class="w-16 h-16 mx-auto bg-deepDark border border-neonCyan/20 rounded-full flex items-center justify-center mb-6 group-hover:border-neonCyan transition-colors duration-300 shadow-[0_0_15px_rgba(0,255,255,0.05)] group-hover:shadow-[0_0_20px_rgba(0,255,255,0.2)]">
-                            <i class="fa-solid fa-video text-2xl text-neonCyan"></i>
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-gRed dark:text-gRedHalf font-semibold">Production</span>
+                        <h3 class="font-display font-bold text-xl mt-1 mb-2">Cinematography &amp; Editing</h3>
+                        <p class="font-sans text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
+                            Rhythmic cuts, color grading, event coverage, and high-retention reels (@editsby.ranjan).
+                        </p>
+                        <div class="font-mono text-xs text-gRed dark:text-gRedHalf flex items-center gap-1.5">
+                            <span>Browse selected cuts</span>
+                            <i class="fa-solid fa-arrow-down text-[10px] group-hover:translate-y-1 transition-transform"></i>
                         </div>
-                        <h3 class="font-display font-bold text-white tracking-wide text-lg">Video Editing</h3>
-                        <p class="font-mono text-xs text-gray-500 mt-2">Dynamic Storytelling</p>
+                    </a>
+
+                    <!-- Skill 3: Google Yellow (Content Strategy & Design) -->
+                    <div class="skill-card m3-card hover-yellow p-7 rounded-3xl text-left opacity-0 group border-t-4 border-t-gYellow">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 bg-gYellow/10 border border-gYellow/30 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-pen-nib text-2xl text-gYellow dark:text-gYellowHalf"></i>
+                            </div>
+                            <span class="font-mono text-[10px] text-gray-500">CH 03</span>
+                        </div>
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-gYellow dark:text-gYellowHalf font-semibold">Brand &amp; Growth</span>
+                        <h3 class="font-display font-bold text-xl mt-1 mb-2">Content Strategist</h3>
+                        <p class="font-sans text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
+                            Translating technical sessions into accessible campaigns, posters, and cohesive social assets.
+                        </p>
+                        <div class="font-mono text-xs text-gYellow dark:text-gYellowHalf flex items-center gap-1.5">
+                            <span>Campaigns &amp; Design</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                        </div>
                     </div>
+
+                    <!-- Skill 4: Google Green (Team Leadership) -->
+                    <div class="skill-card m3-card hover-green p-7 rounded-3xl text-left opacity-0 group border-t-4 border-t-gGreen">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 bg-gGreen/10 border border-gGreen/30 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-users-gear text-2xl text-gGreen dark:text-gGreenHalf"></i>
+                            </div>
+                            <span class="font-mono text-[10px] text-gray-500">CH 04</span>
+                        </div>
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-gGreen dark:text-gGreenHalf font-semibold">Community</span>
+                        <h3 class="font-display font-bold text-xl mt-1 mb-2">Team Leadership</h3>
+                        <p class="font-sans text-sm text-gray-500 dark:text-gGreenHalf font-semibold leading-relaxed mb-4">
+                            Directing media &amp; creative teams across GDGoC REVA and OS Code for campus events.
+                        </p>
+                        <div class="font-mono text-xs text-gGreen dark:text-gGreenHalf flex items-center gap-1.5">
+                            <span>Creative Direction</span>
+                            <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- Experience Section -->
-        <section id="experience" class="py-24 px-4 md:px-20 relative">
+        <!-- ====================================== -->
+        <!-- SCENE 03: SELECTED CUTS / REELS SHOWCASE -->
+        <!-- ====================================== -->
+        <section id="edits" data-scene="SCENE 03 // SELECTED CUTS" class="py-24 px-4 md:px-16 relative">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col items-center text-center mb-12 section-title opacity-0">
+                    <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-gRed dark:text-gRedHalf bg-gRed/10 px-3.5 py-1 rounded-full mb-3 border border-gRed/25">
+                        <span class="keyframe-diamond bg-gRed"></span> Proof of Work • Reels &amp; Edits
+                    </div>
+                    <h2 class="font-display text-3xl md:text-4xl font-extrabold tracking-tight">
+                        Selected Cuts
+                    </h2>
+                    <div class="w-24 h-1 rounded-full google-gradient-line mt-4"></div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex flex-wrap justify-center gap-2 mt-8" id="cut-filters">
+                        <button data-cut="all" class="cut-filter-btn active px-4 py-1.5 rounded-full font-mono text-xs font-semibold m3-card transition-all">
+                            All Cuts (7)
+                        </button>
+                        <button data-cut="edits" class="cut-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-semibold m3-card transition-all">
+                            Edits Account (3)
+                        </button>
+                        <button data-cut="gdg" class="cut-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-semibold m3-card transition-all">
+                            GDGoC REVA (2)
+                        </button>
+                        <button data-cut="oscode" class="cut-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-semibold m3-card transition-all">
+                            OSCode (2)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cuts-grid">
+                    <!-- Edits Account: Las Vegas F1 -->
+                    <a href="https://www.instagram.com/p/DfwLeuNRJfe/" target="_blank" rel="noopener noreferrer" data-cut-cat="edits" class="cut-card m3-card hover-red p-6 rounded-3xl border-t-4 border-t-gRed group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono text-[11px] text-gRedHalf mb-3">
+                                <span><i class="fa-solid fa-film mr-1.5"></i>EDITS ACCOUNT</span>
+                                <span>POST</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg mb-2 group-hover:text-gRedHalf transition-colors">Las Vegas F1 Edit</h3>
+                            <p class="font-sans text-sm text-gray-500 dark:text-gray-400 mb-5">High-energy motorsport pacing, sound design, and color-graded street circuit cuts.</p>
+                        </div>
+                        <span class="font-mono text-xs text-gRedHalf inline-flex items-center gap-1.5">
+                            Watch on Instagram <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <!-- Edits Account: F1xCARS -->
+                    <a href="https://www.instagram.com/p/DXR2LsBDxIQ/" target="_blank" rel="noopener noreferrer" data-cut-cat="edits" class="cut-card m3-card hover-red p-6 rounded-3xl border-t-4 border-t-gRed group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono text-[11px] text-gRedHalf mb-3">
+                                <span><i class="fa-solid fa-film mr-1.5"></i>EDITS ACCOUNT</span>
+                                <span>POST</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg mb-2 group-hover:text-gRedHalf transition-colors">F1xCARS Edit</h3>
+                            <p class="font-sans text-sm text-gray-500 dark:text-gray-400 mb-5">Match-cut mashup bridging Formula 1 telemetry vibes with automotive cinematography.</p>
+                        </div>
+                        <span class="font-mono text-xs text-gRedHalf inline-flex items-center gap-1.5">
+                            Watch on Instagram <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <!-- Edits Account: SpiderNoir -->
+                    <a href="https://www.instagram.com/p/DY9bVtThV35/" target="_blank" rel="noopener noreferrer" data-cut-cat="edits" class="cut-card m3-card hover-red p-6 rounded-3xl border-t-4 border-t-gRed group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono text-[11px] text-gRedHalf mb-3">
+                                <span><i class="fa-solid fa-film mr-1.5"></i>EDITS ACCOUNT</span>
+                                <span>POST</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg mb-2 group-hover:text-gRedHalf transition-colors">SpiderNoir Edit</h3>
+                            <p class="font-sans text-sm text-gray-500 dark:text-gray-400 mb-5">Stylized monochrome contrast, grain texture, and atmospheric beat-synced transitions.</p>
+                        </div>
+                        <span class="font-mono text-xs text-gRedHalf inline-flex items-center gap-1.5">
+                            Watch on Instagram <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <!-- GDGoC: New Chapter Intro -->
+                    <a href="https://www.instagram.com/reel/DfPSlblzo1x/" target="_blank" rel="noopener noreferrer" data-cut-cat="gdg" class="cut-card m3-card hover-blue p-6 rounded-3xl border-t-4 border-t-gBlue group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono text-[11px] text-gBlueHalf mb-3">
+                                <span><i class="fa-brands fa-google mr-1.5"></i>GDGOC REVA</span>
+                                <span>REEL</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg mb-2 group-hover:text-gBlueHalf transition-colors">GDG New Chapter Intro</h3>
+                            <p class="font-sans text-sm text-gray-500 dark:text-gray-400 mb-5">Launch reel establishing brand identity and momentum for GDGoC on Campus REVA.</p>
+                        </div>
+                        <span class="font-mono text-xs text-gBlueHalf inline-flex items-center gap-1.5">
+                            Watch Reel <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <!-- GDGoC: Info Session -->
+                    <a href="https://www.instagram.com/reel/Dfb4ysNTsHR/" target="_blank" rel="noopener noreferrer" data-cut-cat="gdg" class="cut-card m3-card hover-blue p-6 rounded-3xl border-t-4 border-t-gBlue group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono text-[11px] text-gBlueHalf mb-3">
+                                <span><i class="fa-brands fa-google mr-1.5"></i>GDGOC REVA</span>
+                                <span>REEL</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg mb-2 group-hover:text-gBlueHalf transition-colors">GDG Info Session</h3>
+                            <p class="font-sans text-sm text-gray-500 dark:text-gray-400 mb-5">Promotional campus reel driving attendance and onboarding for student developers.</p>
+                        </div>
+                        <span class="font-mono text-xs text-gBlueHalf inline-flex items-center gap-1.5">
+                            Watch Reel <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <!-- OSCode: PR & Marketing Team Edit -->
+                    <a href="https://www.instagram.com/p/Ddj9pHezffh/" target="_blank" rel="noopener noreferrer" data-cut-cat="oscode" class="cut-card m3-card hover-yellow p-6 rounded-3xl border-t-4 border-t-gYellow group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono text-[11px] text-gYellowHalf mb-3">
+                                <span><i class="fa-solid fa-users mr-1.5"></i>OSCODE REVA</span>
+                                <span>POST</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg mb-2 group-hover:text-gYellowHalf transition-colors">PR &amp; Marketing Team Edit</h3>
+                            <p class="font-sans text-sm text-gray-500 dark:text-gray-400 mb-5">Campaign edit highlighting outreach, visual assets, and community growth.</p>
+                        </div>
+                        <span class="font-mono text-xs text-gYellowHalf inline-flex items-center gap-1.5">
+                            Watch on Instagram <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <!-- OSCode: Team Announcement -->
+                    <a href="https://www.instagram.com/p/DcOyTvChz6l/" target="_blank" rel="noopener noreferrer" data-cut-cat="oscode" class="cut-card m3-card hover-yellow p-6 rounded-3xl border-t-4 border-t-gYellow group flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between font-mono text-[11px] text-gYellowHalf mb-3">
+                                <span><i class="fa-solid fa-bullhorn mr-1.5"></i>OSCODE REVA</span>
+                                <span>POST</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg mb-2 group-hover:text-gYellowHalf transition-colors">Team Announcement</h3>
+                            <p class="font-sans text-sm text-gray-500 dark:text-gray-400 mb-5">Structured reveal edit introducing core contributors and club milestones.</p>
+                        </div>
+                        <span class="font-mono text-xs text-gYellowHalf inline-flex items-center gap-1.5">
+                            Watch on Instagram <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================== -->
+        <!-- SCENE 04: NLE EXPERIENCE TIMELINE      -->
+        <!-- ====================================== -->
+        <section id="experience" data-scene="SCENE 04 // NLE TIMELINE" class="py-24 px-4 md:px-16 relative">
             <div class="max-w-4xl mx-auto">
-                <div class="flex items-center gap-4 mb-16 justify-center section-title opacity-0">
-                    <div class="h-[1px] w-12 bg-neonCyan/50"></div>
-                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white">
-                        <span class="text-neonCyan">~/</span>Experience
+                <div class="flex flex-col items-center text-center mb-14 section-title opacity-0">
+                    <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-gGreen dark:text-gGreenHalf bg-gGreen/10 px-3.5 py-1 rounded-full mb-3 border border-gGreen/25">
+                        <span class="keyframe-diamond bg-gGreen"></span> Multi-Track Sequence
+                    </div>
+                    <h2 class="font-display text-3xl md:text-4xl font-extrabold tracking-tight">
+                        Experience Timeline
                     </h2>
-                    <div class="h-[1px] w-12 bg-neonCyan/50"></div>
+                    <div class="w-24 h-1 rounded-full google-gradient-line mt-4"></div>
+
+                    <div class="flex flex-wrap justify-center gap-2 mt-8" id="exp-filters">
+                        <button data-filter="all" class="exp-filter-btn active px-4 py-1.5 rounded-full font-mono text-xs font-semibold bg-gBlue text-white transition-all">
+                            All Tracks (4)
+                        </button>
+                        <button data-filter="gdg" class="exp-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-semibold m3-card hover:border-gBlue/50 transition-all flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-gBlue"></span> GDGoC REVA
+                        </button>
+                        <button data-filter="reva" class="exp-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-semibold m3-card hover:border-gGreen/50 transition-all flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-gGreen"></span> REVA University
+                        </button>
+                        <button data-filter="oscode" class="exp-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-semibold m3-card hover:border-gBlueHalf/50 transition-all flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-gBlueHalf"></span> OS Code Community
+                        </button>
+                    </div>
                 </div>
-                
-                <div class="relative border-l border-gray-800 ml-4 md:ml-0 space-y-12 pb-8">
-                    
-                    <!-- Exp Card 1 -->
-                    <div class="exp-card relative pl-8 md:pl-12 opacity-0">
-                        <div class="absolute w-4 h-4 bg-deepDark border-2 border-neonCyan rounded-full -left-[9px] top-2 shadow-[0_0_10px_#00ffff]"></div>
-                        <div class="tech-glass p-8 rounded-r-xl rounded-bl-xl">
-                            <div class="flex justify-between items-start flex-wrap gap-4 mb-4">
-                                <div>
-                                    <h3 class="font-display text-2xl font-bold text-white mb-1">Social Media Team Lead</h3>
-                                    <h4 class="font-mono text-sm text-neonCyan flex items-center">
-                                        <i class="fa-solid fa-building mr-2"></i> OSCode Community Reva
-                                    </h4>
+
+                <div class="relative border-l-2 border-gray-500/20 ml-4 md:ml-6 space-y-10 pb-6">
+
+                    <!-- TRACK V1: GDGoC REVA -->
+                    <div class="exp-card relative pl-8 md:pl-12 opacity-0" data-org="gdg">
+                        <div class="timeline-keyframe border-gBlue shadow-[0_0_15px_#4285f4]"></div>
+                        <div class="m3-card hover-blue p-7 md:p-8 rounded-3xl relative overflow-hidden">
+                            <div class="absolute top-0 left-0 right-0 h-1.5 google-4color-bar"></div>
+                            <div class="flex justify-between items-start flex-wrap gap-4 mb-5 pt-2">
+                                <div class="flex items-start gap-4">
+                                    <div class="org-logo-box bg-white dark:bg-[#1e1e1e] border border-gBlue/30 shrink-0">
+                                        <svg class="w-10 h-6" aria-label="GDG on Campus Logo">
+                                            <use href="#gdg-mark"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-gBlue/15 text-gBlue dark:text-gBlueHalf font-mono text-[11px] font-bold mb-1.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-gGreenHalf animate-ping"></span> TRACK V1 • ACTIVE LEAD
+                                        </div>
+                                        <h3 class="font-display text-xl md:text-2xl font-bold mb-1">Media Team Lead</h3>
+                                        <h4 class="font-mono text-xs sm:text-sm text-gBlue dark:text-gBlueHalf font-medium">
+                                            Google Developer Group On Campus • REVA University
+                                        </h4>
+                                    </div>
                                 </div>
-                                <span class="font-mono bg-neonCyan/10 border border-neonCyan/30 text-neonCyan px-3 py-1 text-xs font-bold rounded">
-                                    <i class="fa-regular fa-calendar mr-1"></i> Aug 2026 - Present
+                                <span class="font-mono bg-gBlue/15 border border-gBlue/40 text-gBlue dark:text-gBlueHalf px-3.5 py-1.5 text-xs font-bold rounded-full flex items-center gap-1.5">
+                                    <i class="fa-regular fa-calendar-check"></i> Nov 2026 – Present
                                 </span>
                             </div>
-                            <p class="font-sans text-gray-400 leading-relaxed text-sm md:text-base">
-                                Promoted from Event Management for creative contributions. Leading social media strategy, designing digital assets, and managing online community engagement to elevate technical initiatives and events.
+                            <ul class="space-y-2.5 font-sans text-gray-600 dark:text-gray-300 text-sm md:text-base mb-5 list-none">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gBlueHalf mt-1.5 text-[10px]"><i class="fa-solid fa-diamond"></i></span>
+                                    <span>Leading the media and creative team to produce visual content, event coverage, and promotional campaigns for campus tech events and workshops.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gRedHalf mt-1.5 text-[10px]"><i class="fa-solid fa-diamond"></i></span>
+                                    <span>Directing video production, graphic design, and brand consistency across GDGoC REVA's digital platforms to drive student engagement.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-gYellowHalf mt-1.5 text-[10px]"><i class="fa-solid fa-diamond"></i></span>
+                                    <span>Collaborating with technical and event leads to translate complex tech topics into accessible, engaging community content.</span>
+                                </li>
+                            </ul>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tag-pill border-gBlue/30 bg-gBlue/10 text-gBlue dark:text-gBlueHalf">Video Production</span>
+                                <span class="tag-pill border-gRed/30 bg-gRed/10 text-gRed dark:text-gRedHalf">Cinematography</span>
+                                <span class="tag-pill border-gYellow/30 bg-gYellow/10 text-gYellow dark:text-gYellowHalf">Brand Consistency</span>
+                                <span class="tag-pill border-gGreen/30 bg-gGreen/10 text-gGreen dark:text-gGreenHalf">Team Leadership</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TRACK V2: REVA University -->
+                    <div class="exp-card relative pl-8 md:pl-12 opacity-0" data-org="reva">
+                        <div class="timeline-keyframe border-gGreen shadow-[0_0_12px_#34a853]"></div>
+                        <div class="m3-card hover-green p-7 md:p-8 rounded-3xl border-l-4 border-l-gGreen">
+                            <div class="flex justify-between items-start flex-wrap gap-4 mb-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="org-logo-box bg-white border border-[#e37d25]/40 shrink-0 p-1.5">
+                                        <img src="assets/reva-logo.png" alt="REVA University Logo" class="w-full h-full object-contain">
+                                    </div>
+                                    <div>
+                                        <div class="font-mono text-[11px] text-gGreen dark:text-gGreenHalf font-bold mb-1">TRACK V2 • ENGINEERING</div>
+                                        <h3 class="font-display text-xl md:text-2xl font-bold mb-1">Programming Engineer</h3>
+                                        <h4 class="font-mono text-sm text-gGreen dark:text-gGreenHalf flex items-center gap-2 font-medium">
+                                            REVA University • Bengaluru, Karnataka
+                                        </h4>
+                                    </div>
+                                </div>
+                                <span class="font-mono bg-gGreen/15 border border-gGreen/30 text-gGreen dark:text-gGreenHalf px-3.5 py-1.5 text-xs font-bold rounded-full">
+                                    <i class="fa-regular fa-calendar mr-1"></i> Sept 2025 – Present
+                                </span>
+                            </div>
+                            <p class="font-sans text-gray-600 dark:text-gray-300 leading-relaxed text-sm md:text-base mb-5">
+                                Building engineering foundations across C, Python, and Java coursework alongside web and software design labs.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="tech-tag">C</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Java</span>
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">DBMS</span>
+                                <span class="tech-tag">Software Design</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TRACK A1: OS Code Social Media Team Lead -->
+                    <div class="exp-card relative pl-8 md:pl-12 opacity-0" data-org="oscode">
+                        <div class="timeline-keyframe border-gYellow"></div>
+                        <div class="m3-card hover-yellow p-7 md:p-8 rounded-3xl border-l-4 border-l-gYellow">
+                            <div class="flex justify-between items-start flex-wrap gap-4 mb-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="org-logo-box p-0 overflow-hidden border border-gBlueHalf/40 shrink-0">
+                                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="OSCode Logo">
+                                            <rect width="100" height="100" rx="22" fill="#57caff"/>
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M50 18C32.327 18 18 32.327 18 50C18 64.05 27.06 75.99 39.65 80.32L45.5 60.5C40.5 58.2 38.5 52.8 39.2 46.5C40.0 39.2 44.8 33.4 48.2 29.5C47.5 35.8 50.2 39.8 54.4 42.4C58.8 45.1 60.8 49.4 59.5 54.5C58.6 58.1 56.2 60.1 53.6 60.8L60.35 80.32C72.94 75.99 82 64.05 82 50C82 32.327 67.673 18 50 18Z" fill="#0d0d0d"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-mono text-[11px] text-gYellow dark:text-gYellowHalf font-bold mb-1">TRACK A1 • PROMOTED LEAD</div>
+                                        <h3 class="font-display text-xl md:text-2xl font-bold mb-1">Social Media Team Lead</h3>
+                                        <h4 class="font-mono text-sm text-gYellow dark:text-gYellowHalf font-medium">
+                                            OS Code Community Reva
+                                        </h4>
+                                    </div>
+                                </div>
+                                <span class="font-mono bg-gYellow/15 border border-gYellow/30 text-gYellow dark:text-gYellowHalf px-3.5 py-1.5 text-xs font-bold rounded-full">
+                                    <i class="fa-regular fa-calendar mr-1"></i> Aug 2026 – Oct 2026
+                                </span>
+                            </div>
+                            <p class="font-sans text-gray-600 dark:text-gray-300 leading-relaxed text-sm md:text-base">
+                                Promoted from the Event Management team in recognition of creative contributions. Directed the social media strategy, designed digital assets, and managed online community engagement to elevate OS Code's technical initiatives and events.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Exp Card 2 -->
-                    <div class="exp-card relative pl-8 md:pl-12 opacity-0">
-                        <div class="absolute w-4 h-4 bg-deepDark border-2 border-gray-500 rounded-full -left-[9px] top-2 transition-colors duration-300 hover:border-neonCyan"></div>
-                        <div class="tech-glass p-8 rounded-r-xl rounded-bl-xl border-gray-800">
+                    <!-- TRACK A2: OS Code Event Management -->
+                    <div class="exp-card relative pl-8 md:pl-12 opacity-0" data-org="oscode">
+                        <div class="timeline-keyframe border-gRed"></div>
+                        <div class="m3-card hover-red p-7 md:p-8 rounded-3xl border-l-4 border-l-gRed">
                             <div class="flex justify-between items-start flex-wrap gap-4 mb-4">
-                                <div>
-                                    <h3 class="font-display text-2xl font-bold text-white mb-1">Event Management</h3>
-                                    <h4 class="font-mono text-sm text-gray-400 flex items-center">
-                                        <i class="fa-solid fa-building mr-2"></i> OSCode Community Reva
-                                    </h4>
+                                <div class="flex items-start gap-4">
+                                    <div class="org-logo-box p-0 overflow-hidden border border-gBlueHalf/40 shrink-0">
+                                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="OSCode Logo">
+                                            <rect width="100" height="100" rx="22" fill="#57caff"/>
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M50 18C32.327 18 18 32.327 18 50C18 64.05 27.06 75.99 39.65 80.32L45.5 60.5C40.5 58.2 38.5 52.8 39.2 46.5C40.0 39.2 44.8 33.4 48.2 29.5C47.5 35.8 50.2 39.8 54.4 42.4C58.8 45.1 60.8 49.4 59.5 54.5C58.6 58.1 56.2 60.1 53.6 60.8L60.35 80.32C72.94 75.99 82 64.05 82 50C82 32.327 67.673 18 50 18Z" fill="#0d0d0d"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-mono text-[11px] text-gRed dark:text-gRedHalf font-bold mb-1">TRACK A2 • OPERATIONS</div>
+                                        <h3 class="font-display text-xl md:text-2xl font-bold mb-1">Event Management</h3>
+                                        <h4 class="font-mono text-sm text-gRed dark:text-gRedHalf font-medium">
+                                            OS Code Community Reva • Karnataka, India
+                                        </h4>
+                                    </div>
                                 </div>
-                                <span class="font-mono bg-gray-800 border border-gray-600 text-gray-300 px-3 py-1 text-xs font-bold rounded">
-                                    <i class="fa-regular fa-calendar mr-1"></i> Oct 2025 - July 2026
+                                <span class="font-mono bg-gRed/15 border border-gRed/30 text-gRed dark:text-gRedHalf px-3.5 py-1.5 text-xs font-bold rounded-full">
+                                    <i class="fa-regular fa-calendar mr-1"></i> Oct 2025 – Jul 2026
                                 </span>
                             </div>
-                            <p class="font-sans text-gray-400 leading-relaxed text-sm md:text-base">
-                                Operational oversight for all OSCode activities, including logistics, planning, and execution of technical workshops, hackathons, and major seminars.
+                            <p class="font-sans text-gray-600 dark:text-gray-300 leading-relaxed text-sm md:text-base">
+                                Held complete operational oversight for OS Code activities, encompassing logistics, planning, and execution of technical workshops, hackathons, and major university seminars.
                             </p>
-                        </div>
-                    </div>
-
-                    <!-- Exp Card 3 -->
-                    <div class="exp-card relative pl-8 md:pl-12 opacity-0">
-                        <div class="absolute w-4 h-4 bg-deepDark border-2 border-neonCyan rounded-full -left-[9px] top-2 shadow-[0_0_10px_#00ffff]"></div>
-                        <div class="tech-glass p-8 rounded-r-xl rounded-bl-xl">
-                            <div class="flex justify-between items-start flex-wrap gap-4 mb-4">
-                                <div>
-                                    <h3 class="font-display text-2xl font-bold text-white mb-1">Programming Engineer</h3>
-                                    <h4 class="font-mono text-sm text-neonCyan flex items-center">
-                                        <i class="fa-solid fa-building mr-2"></i> REVA University
-                                    </h4>
-                                </div>
-                                <span class="font-mono bg-neonCyan/10 border border-neonCyan/30 text-neonCyan px-3 py-1 text-xs font-bold rounded">
-                                    <i class="fa-regular fa-calendar mr-1"></i> Sept 2025 - Present
-                                </span>
-                            </div>
-                            <p class="font-sans text-gray-400 leading-relaxed text-sm md:text-base mb-4">
-                                Building core competencies in programming languages, architectural design, and database management through hands-on development experience.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="px-3 py-1 border border-neonCyan/30 bg-deepDark text-gray-300 text-xs font-mono rounded-full hover:border-neonCyan hover:text-neonCyan transition-colors">Software Design</span>
-                                <span class="px-3 py-1 border border-neonCyan/30 bg-deepDark text-gray-300 text-xs font-mono rounded-full hover:border-neonCyan hover:text-neonCyan transition-colors">Software Development</span>
-                                <span class="px-3 py-1 border border-neonCyan/30 bg-deepDark text-gray-300 text-xs font-mono rounded-full hover:border-neonCyan hover:text-neonCyan transition-colors">HTML5</span>
-                                <span class="px-3 py-1 border border-neonCyan/30 bg-deepDark text-gray-300 text-xs font-mono rounded-full hover:border-neonCyan hover:text-neonCyan transition-colors">Python</span>
-                                <span class="px-3 py-1 border border-neonCyan/30 bg-deepDark text-gray-300 text-xs font-mono rounded-full hover:border-neonCyan hover:text-neonCyan transition-colors">DBMS</span>
-                                <span class="px-3 py-1 border border-neonCyan/30 bg-deepDark text-gray-300 text-xs font-mono rounded-full hover:border-neonCyan hover:text-neonCyan transition-colors">C Programming</span>
-                                <span class="px-3 py-1 border border-neonCyan/30 bg-deepDark text-gray-300 text-xs font-mono rounded-full hover:border-neonCyan hover:text-neonCyan transition-colors">Java</span>
-                                <span class="px-3 py-1 border border-neonCyan/30 bg-deepDark text-gray-300 text-xs font-mono rounded-full hover:border-neonCyan hover:text-neonCyan transition-colors">Data Structures</span>
-                            </div>
                         </div>
                     </div>
 
@@ -344,266 +714,492 @@
             </div>
         </section>
 
-        <!-- Education Section -->
-        <section class="py-24 px-4 md:px-20 relative">
+        <!-- ====================================== -->
+        <!-- SCENE 05: EDUCATION SECTION            -->
+        <!-- ====================================== -->
+        <section id="education" data-scene="SCENE 05 // EDUCATION" class="py-24 px-4 md:px-16 relative">
             <div class="max-w-5xl mx-auto">
-                <div class="flex items-center gap-4 mb-16 justify-center section-title opacity-0">
-                    <div class="h-[1px] w-12 bg-neonCyan/50"></div>
-                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white">
-                        <span class="text-neonCyan">./</span>Education
+                <div class="flex flex-col items-center text-center mb-16 section-title opacity-0">
+                    <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-gRed dark:text-gRedHalf bg-gRed/10 px-3.5 py-1 rounded-full mb-3 border border-gRed/25">
+                        <span class="keyframe-diamond bg-gRed"></span> Academic Foundation
+                    </div>
+                    <h2 class="font-display text-3xl md:text-4xl font-extrabold tracking-tight">
+                        Education
                     </h2>
-                    <div class="h-[1px] w-12 bg-neonCyan/50"></div>
+                    <div class="w-24 h-1 rounded-full google-gradient-line mt-4"></div>
                 </div>
-                
+
                 <div class="grid md:grid-cols-3 gap-6">
-                    <!-- Edu 1 -->
-                    <div class="edu-card tech-glass p-8 rounded-xl opacity-0 border-t-2 border-t-neonCyan">
-                        <div class="mb-4">
-                            <i class="fa-solid fa-graduation-cap text-3xl text-neonCyan mb-4"></i>
-                            <h3 class="font-display text-xl font-bold text-white leading-tight">REVA University</h3>
+                    <div class="edu-card m3-card hover-blue p-8 rounded-3xl opacity-0 border-t-4 border-t-gBlue flex flex-col justify-between">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-white border border-[#e37d25]/40 flex items-center justify-center mb-6 p-2 shadow-sm">
+                                <img src="assets/reva-logo.png" alt="REVA University Logo" class="w-full h-full object-contain">
+                            </div>
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-gBlue dark:text-gBlueHalf font-semibold">Bengaluru, Karnataka</span>
+                            <h3 class="font-display text-xl font-bold mt-1 mb-2 leading-tight">REVA University</h3>
+                            <p class="font-sans text-gray-500 dark:text-gray-400 text-sm mb-6">Bachelor of Technology (B.Tech), Computer Science</p>
                         </div>
-                        <div class="mt-auto">
-                            <p class="font-sans text-gray-300 mb-2 font-medium">BTech, Computer Science</p>
-                            <p class="font-mono text-xs text-neonCyan bg-neonCyan/10 inline-block px-2 py-1 rounded">2025 - 2029</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Edu 2 -->
-                    <div class="edu-card tech-glass p-8 rounded-xl opacity-0 border-t-2 border-t-gray-700 hover:border-t-neonCyan transition-colors">
-                        <div class="mb-4">
-                            <i class="fa-solid fa-school text-3xl text-gray-500 mb-4 edu-icon"></i>
-                            <h3 class="font-display text-xl font-bold text-white leading-tight">Empros International School</h3>
-                        </div>
-                        <div class="mt-auto">
-                            <p class="font-sans text-gray-300 mb-2 font-medium">Science (Pune)</p>
-                            <p class="font-mono text-xs text-gray-400 bg-gray-800 inline-block px-2 py-1 rounded">June 2023 - March 2025</p>
+                        <div class="pt-4 border-t border-gray-500/10 flex items-center justify-between">
+                            <span class="font-mono text-xs text-gBlue dark:text-gBlueHalf bg-gBlue/10 px-3 py-1 rounded-full font-semibold">2025 – 2029</span>
+                            <span class="font-mono text-[11px] text-gGreenHalf flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gGreenHalf animate-pulse"></span> Pursuing
+                            </span>
                         </div>
                     </div>
-                    
-                    <!-- Edu 3 -->
-                    <div class="edu-card tech-glass p-8 rounded-xl opacity-0 border-t-2 border-t-gray-700 hover:border-t-neonCyan transition-colors">
-                        <div class="mb-4">
-                            <i class="fa-solid fa-school text-3xl text-gray-500 mb-4 edu-icon"></i>
-                            <h3 class="font-display text-xl font-bold text-white leading-tight">Delhi Public School</h3>
+
+                    <div class="edu-card m3-card hover-yellow p-8 rounded-3xl opacity-0 border-t-4 border-t-gYellow flex flex-col justify-between">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-white border border-gYellow/40 flex items-center justify-center mb-6 p-1.5 shadow-sm">
+                                <img src="assets/empros-logo.png" alt="Empros International School Logo" class="w-full h-full object-contain">
+                            </div>
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-gYellow dark:text-gYellowHalf font-semibold">Pune, Maharashtra</span>
+                            <h3 class="font-display text-xl font-bold mt-1 mb-2 leading-tight">Empros International School</h3>
+                            <p class="font-sans text-gray-500 dark:text-gray-400 text-sm mb-6">Senior Secondary — Science</p>
                         </div>
-                        <div class="mt-auto">
-                            <p class="font-sans text-gray-300 mb-2 font-medium">Science (Indore)</p>
-                            <p class="font-mono text-xs text-gray-400 bg-gray-800 inline-block px-2 py-1 rounded">March 2011 - March 2023</p>
+                        <div class="pt-4 border-t border-gray-500/10 flex items-center justify-between">
+                            <span class="font-mono text-xs text-gYellow dark:text-gYellowHalf bg-gYellow/10 px-3 py-1 rounded-full font-semibold">Jun 2023 – Mar 2025</span>
+                        </div>
+                    </div>
+
+                    <div class="edu-card m3-card hover-green p-8 rounded-3xl opacity-0 border-t-4 border-t-gGreen flex flex-col justify-between">
+                        <div>
+                            <div class="w-16 h-16 rounded-2xl bg-white border border-gGreen/40 flex items-center justify-center mb-6 p-1.5 shadow-sm">
+                                <img src="assets/dps-logo.png" alt="Delhi Public School Logo" class="w-full h-full object-contain">
+                            </div>
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-gGreen dark:text-gGreenHalf font-semibold">Indore, Madhya Pradesh</span>
+                            <h3 class="font-display text-xl font-bold mt-1 mb-2 leading-tight">Delhi Public School</h3>
+                            <p class="font-sans text-gray-500 dark:text-gray-400 text-sm mb-6">Foundation &amp; High School — Science</p>
+                        </div>
+                        <div class="pt-4 border-t border-gray-500/10 flex items-center justify-between">
+                            <span class="font-mono text-xs text-gGreen dark:text-gGreenHalf bg-gGreen/10 px-3 py-1 rounded-full font-semibold">Mar 2011 – Mar 2023</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact & Footer -->
-        <footer id="contact" class="pt-20 pb-10 relative z-10 bg-gradient-to-b from-transparent to-black border-t border-white/5">
+        <!-- ====================================== -->
+        <!-- SCENE 06: CONTACT & FOOTER (NO PHONE)  -->
+        <!-- ====================================== -->
+        <footer id="contact" data-scene="SCENE 06 // EXPORT & CONNECT" class="pt-20 pb-16 relative z-10 border-t border-gray-500/15">
             <div class="max-w-4xl mx-auto px-4 text-center">
-                <h2 class="font-display text-3xl font-bold mb-2 text-white">Initiate_Connection</h2>
-                <p class="font-mono text-neonCyan mb-12 text-sm">>> Select protocol below to connect:</p>
-                
-                <div class="flex justify-center gap-6 mb-12 flex-wrap">
-                    <a href="https://www.linkedin.com/in/ranjan-ravindra-mamadapur-a20020393" target="_blank" title="LinkedIn" class="social-icon group relative opacity-0 translate-y-4">
-                        <div class="absolute inset-0 bg-neonCyan blur-md opacity-0 group-hover:opacity-50 transition-opacity rounded-full"></div>
-                        <div class="relative w-14 h-14 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 group-hover:text-neonCyan group-hover:border-neonCyan transition-all text-2xl">
+
+                <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-gBlue dark:text-gBlueHalf bg-gBlue/10 px-3.5 py-1 rounded-full mb-3 border border-gBlue/25">
+                    <span class="keyframe-diamond bg-gBlue"></span> Open For Collaborations
+                </div>
+                <h2 class="font-display text-3xl md:text-4xl font-extrabold mb-3">Let's Build &amp; Create Together</h2>
+                <p class="font-sans text-gray-500 dark:text-gray-300 mb-10 max-w-xl mx-auto text-sm md:text-base">
+                    Looking for a video editor, designer, or developer for your next campaign, product, or community initiative? Reach out via any channel below.
+                </p>
+
+                <div class="flex justify-center gap-4 sm:gap-5 mb-12 flex-wrap">
+                    <a href="https://www.linkedin.com/in/ranjan-ravindra-mamadapur-a20020393" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="social-icon group opacity-0 translate-y-4">
+                        <div class="w-14 h-14 m3-card rounded-2xl flex items-center justify-center text-gray-400 group-hover:text-gBlue group-hover:border-gBlue transition-all text-2xl">
                             <i class="fa-brands fa-linkedin-in"></i>
                         </div>
                     </a>
-                    
-                    <a href="https://github.com/ranjan0247" target="_blank" title="GitHub" class="social-icon group relative opacity-0 translate-y-4">
-                        <div class="absolute inset-0 bg-white blur-md opacity-0 group-hover:opacity-40 transition-opacity rounded-full"></div>
-                        <div class="relative w-14 h-14 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 group-hover:text-white group-hover:border-white transition-all text-2xl">
+
+                    <a id="contact-github" href="https://github.com/ranjan0247" target="_blank" rel="noopener noreferrer" title="GitHub" class="social-icon group opacity-0 translate-y-4">
+                        <div class="github-box w-14 h-14 m3-card rounded-2xl flex items-center justify-center text-gray-300 group-hover:text-white light:group-hover:text-gBlack group-hover:border-gray-400 transition-all text-2xl">
                             <i class="fa-brands fa-github"></i>
                         </div>
                     </a>
-                    
-                    <a href="https://www.instagram.com/ranjan.og" target="_blank" title="Personal Instagram" class="social-icon group relative opacity-0 translate-y-4">
-                        <div class="absolute inset-0 bg-pink-500 blur-md opacity-0 group-hover:opacity-50 transition-opacity rounded-full"></div>
-                        <div class="relative w-14 h-14 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 group-hover:text-pink-500 group-hover:border-pink-500 transition-all text-2xl">
+
+                    <a href="https://www.instagram.com/ranjan.og" target="_blank" rel="noopener noreferrer" title="Personal Instagram (@ranjan.og)" class="social-icon group opacity-0 translate-y-4">
+                        <div class="w-14 h-14 m3-card rounded-2xl flex items-center justify-center text-gray-400 group-hover:text-gRedHalf group-hover:border-gRed transition-all text-2xl">
                             <i class="fa-brands fa-instagram"></i>
                         </div>
                     </a>
-                    
-                    <a href="https://www.instagram.com/editsby.ranjan" target="_blank" title="Edits Portfolio" class="social-icon group relative opacity-0 translate-y-4">
-                        <div class="absolute inset-0 bg-purple-500 blur-md opacity-0 group-hover:opacity-50 transition-opacity rounded-full"></div>
-                        <div class="relative w-14 h-14 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 group-hover:text-purple-400 group-hover:border-purple-400 transition-all text-2xl">
-                            <i class="fa-solid fa-camera-retro"></i>
+
+                    <a href="https://www.instagram.com/editsby.ranjan" target="_blank" rel="noopener noreferrer" title="Video Edits Portfolio (@editsby.ranjan)" class="social-icon group opacity-0 translate-y-4">
+                        <div class="w-14 h-14 m3-card rounded-2xl flex items-center justify-center text-gray-400 group-hover:text-gBlueHalf group-hover:border-gBlueHalf transition-all text-2xl">
+                            <i class="fa-solid fa-clapperboard"></i>
                         </div>
                     </a>
-                    
-                    <a href="mailto:ranjanmamadapur@outlook.com" title="Email Me" class="social-icon group relative opacity-0 translate-y-4">
-                        <div class="absolute inset-0 bg-yellow-500 blur-md opacity-0 group-hover:opacity-40 transition-opacity rounded-full"></div>
-                        <div class="relative w-14 h-14 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 group-hover:text-yellow-400 group-hover:border-yellow-400 transition-all text-2xl">
+
+                    <a href="mailto:ranjanmamadapur@outlook.com" title="Email Ranjan" class="social-icon group opacity-0 translate-y-4">
+                        <div class="w-14 h-14 m3-card rounded-2xl flex items-center justify-center text-gray-400 group-hover:text-gYellowHalf group-hover:border-gYellow transition-all text-2xl">
                             <i class="fa-solid fa-envelope"></i>
                         </div>
                     </a>
-                    
-                    <a href="tel:8602689529" title="Call Me" class="social-icon group relative opacity-0 translate-y-4">
-                        <div class="absolute inset-0 bg-green-500 blur-md opacity-0 group-hover:opacity-40 transition-opacity rounded-full"></div>
-                        <div class="relative w-14 h-14 bg-gray-900 border border-gray-700 rounded-full flex items-center justify-center text-gray-400 group-hover:text-green-400 group-hover:border-green-400 transition-all text-2xl">
-                            <i class="fa-solid fa-phone"></i>
+                </div>
+
+                <div class="m3-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto mb-10 text-left border-t-4 border-t-gBlue">
+                    <div class="grid sm:grid-cols-2 gap-4 font-mono text-xs sm:text-sm">
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-gray-500/5 border border-gray-500/10 sm:col-span-2">
+                            <div class="flex items-center gap-3 truncate">
+                                <i class="fa-solid fa-envelope text-gBlueHalf"></i>
+                                <span class="truncate">ranjanmamadapur@outlook.com</span>
+                            </div>
+                            <button onclick="copyText('ranjanmamadapur@outlook.com', 'Email')" class="ml-3 px-2.5 py-1 rounded-lg bg-gBlue/15 text-gBlueHalf hover:bg-gBlue hover:text-white transition-colors text-xs flex items-center gap-1.5" title="Copy Email">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
                         </div>
-                    </a>
+
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-gray-500/5 border border-gray-500/10">
+                            <i class="fa-brands fa-instagram text-gRedHalf"></i>
+                            <span>@ranjan.og <span class="text-gray-500">|</span> @editsby.ranjan</span>
+                        </div>
+
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-gray-500/5 border border-gray-500/10">
+                            <i class="fa-solid fa-location-dot text-gGreenHalf"></i>
+                            <span>Greater Bengaluru Area, IN</span>
+                        </div>
+                    </div>
                 </div>
-                
-                <div class="font-mono text-sm text-gray-500 space-y-3 p-6 tech-glass rounded-xl inline-block text-left mb-8">
-                    <p class="flex items-center"><i class="fa-brands fa-instagram mr-3 text-gray-400"></i><span class="text-white">@ranjan.og</span> &nbsp;<span class="text-gray-700">|</span>&nbsp; <i class="fa-solid fa-camera-retro mx-2 text-gray-400"></i><span class="text-white">@editsby.ranjan</span></p>
-                    <p class="flex items-center"><i class="fa-solid fa-location-dot mr-3 text-gray-400"></i><span class="text-white">Bengaluru, Karnataka, India</span></p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-gray-500/10 text-xs font-mono text-gray-400">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-gBlue"></span>
+                        <span class="w-2 h-2 rounded-full bg-gRed"></span>
+                        <span class="w-2 h-2 rounded-full bg-gYellow"></span>
+                        <span class="w-2 h-2 rounded-full bg-gGreen"></span>
+                        <span class="ml-1">&copy; 2026 Ranjan Ravindra Mamadapur</span>
+                    </div>
+                    <div>
+                        Media Team Lead • GDG on Campus REVA University
+                    </div>
                 </div>
-                
-                <p class="font-mono text-gray-600 mt-6 text-xs">/* © 2026 Ranjan Ravindra Mamadapur. All rights reserved. */</p>
             </div>
         </footer>
     </main>
 
+    <!-- ========================================== -->
+    <!-- PINNED NLE PLAYHEAD & TIMECODE SCRUBBER    -->
+    <!-- ========================================== -->
+    <div class="nle-bar" aria-hidden="true">
+        <div class="nle-bar-inner">
+            <div class="flex items-center gap-3 font-mono text-[11px]">
+                <span class="flex items-center gap-1.5 text-gGreenHalf font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gGreenHalf"></span> PLAY
+                </span>
+                <span id="live-tc" class="text-white dark:text-white light-tc font-bold tracking-wider">00:00:00:00</span>
+                <span id="live-scene" class="hidden sm:inline text-gray-400 border-l border-gray-500/30 pl-3">SCENE 01 // OVERVIEW</span>
+            </div>
+            <div class="nle-track-wrapper">
+                <div id="nle-progress" class="nle-progress-fill"></div>
+            </div>
+            <div class="font-mono text-[10px] text-gray-400 hidden md:block">
+                60 FPS • PRORES
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-16 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 m3-card px-4 py-3 rounded-2xl border border-gGreen/40 flex items-center gap-3 shadow-xl">
+        <i class="fa-solid fa-circle-check text-gGreenHalf"></i>
+        <span id="toast-msg" class="font-mono text-xs">Copied to clipboard!</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCRIPTS: GSAP, NLE TIMECODE & INTERACTIONS -->
+    <!-- ========================================== -->
     <script>
-        // Register GSAP plugins
         gsap.registerPlugin(ScrollTrigger, TextPlugin);
 
-        // --- Terminal Loading Sequence ---
-        const loaderTl = gsap.timeline();
+        // --- 1. Dark / Light Theme Switcher ---
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
 
-        // Reveal terminal lines
-        loaderTl.to("#term-1", { opacity: 1, duration: 0.2, delay: 0.3 })
-                .to("#term-2", { opacity: 1, duration: 0.2, delay: 0.2 })
-                .to("#term-3", { opacity: 1, duration: 0.2, delay: 0.3 })
-                .to("#term-4", { opacity: 1, duration: 0.2, delay: 0.4 });
-
-        // Typewriter effect for welcome text
-        loaderTl.to("#term-typewriter", {
-            duration: 1.5,
-            text: "> Welcome, Ranjan.",
-            ease: "none",
-            delay: 0.2
-        });
-
-        // Loader bar progress
-        loaderTl.to("#loader-bar-container", { opacity: 1, duration: 0.2 })
-                .to("#loader-bar", { width: "100%", duration: 0.8, ease: "power2.inOut", delay: 0.2 })
-                
-        // Slide up and remove loader
-        loaderTl.to("#loader", {
-            y: "-100%",
-            duration: 0.8,
-            ease: "power4.inOut",
-            onComplete: () => {
-                document.body.style.overflowY = "auto";
-                document.getElementById('loader').style.display = 'none';
-                
-                // Initialize Hero Animation after loader finishes
-                initHeroAnim();
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlEl.classList.contains('dark')) {
+                htmlEl.classList.remove('dark');
+                htmlEl.classList.add('light');
+                themeIcon.className = 'fa-solid fa-moon text-gBlue';
+            } else {
+                htmlEl.classList.remove('light');
+                htmlEl.classList.add('dark');
+                themeIcon.className = 'fa-solid fa-sun text-gYellowHalf';
             }
         });
 
-        // --- Main Content Animations ---
-        function initHeroAnim() {
-            const heroTl = gsap.timeline();
-            
-            heroTl.to(".hero-content", { 
-                y: 0, 
-                opacity: 1, 
-                duration: 1.2, 
-                ease: "power3.out" 
-            })
-            .fromTo(".hero-content p, .hero-content div", 
-                { y: 20, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power2.out" },
-                "-=0.8"
-            );
-            
-            // Continuous floating animation for background blobs
-            gsap.to(".float-anim", {
-                y: -30,
-                x: 20,
-                duration: 4,
-                repeat: -1,
-                yoyo: true,
-                ease: "sine.inOut"
-            });
-            
-            gsap.to(".float-anim-delayed", {
-                y: 40,
-                x: -30,
-                duration: 5,
-                delay: 1,
-                repeat: -1,
-                yoyo: true,
-                ease: "sine.inOut"
-            });
+        // --- 2. Copy to Clipboard Helper ---
+        function copyText(value, label) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(value);
+            } else {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = value;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+            }
 
-            // Scroll indicator bounce
-            gsap.to(".scroll-indicator", {
-                y: 10,
-                duration: 1.5,
-                repeat: -1,
-                yoyo: true,
-                ease: "power1.inOut"
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = `${label} copied: ${value}`;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        // --- 3. NLE Render / IDE Compile Preloader ---
+        let loaderCompleted = false;
+        const loaderTl = gsap.timeline();
+        const tcEl = document.getElementById('loader-timecode');
+        const frameCounter = { frame: 0 };
+
+        function formatTimecode(totalFrames, fps = 24) {
+            const ff = Math.floor(totalFrames % fps);
+            const totalSec = Math.floor(totalFrames / fps);
+            const ss = totalSec % 60;
+            const mm = Math.floor(totalSec / 60) % 60;
+            const hh = Math.floor(totalSec / 3600);
+            const pad = n => String(n).padStart(2, '0');
+            return `${pad(hh)}:${pad(mm)}:${pad(ss)}:${pad(ff)}`;
+        }
+
+        const eqAnim = gsap.to("#google-eq .eq-bar", {
+            scaleY: () => gsap.utils.random(0.25, 1.4),
+            duration: 0.25,
+            repeat: -1,
+            yoyo: true,
+            stagger: { each: 0.06, from: "center" },
+            ease: "sine.inOut"
+        });
+
+        gsap.fromTo("#gdg-logo-svg",
+            { scale: 0.9, rotate: -3 },
+            { scale: 1.05, rotate: 3, duration: 1.1, repeat: -1, yoyo: true, ease: "sine.inOut" }
+        );
+
+        function finishLoader() {
+            if (loaderCompleted) return;
+            loaderCompleted = true;
+            eqAnim.kill();
+
+            gsap.to("#loader", {
+                yPercent: -100,
+                duration: 0.75,
+                ease: "power4.inOut",
+                onComplete: () => {
+                    document.body.style.overflowY = "auto";
+                    const loaderEl = document.getElementById('loader');
+                    if (loaderEl) loaderEl.style.display = 'none';
+                    initHeroAnim();
+                }
             });
         }
 
-        // ScrollTrigger Animations for Sections
-        
-        // Section Titles
+        document.getElementById('skip-loader').addEventListener('click', finishLoader);
+
+        loaderTl
+            .to(frameCounter, {
+                frame: 72,
+                duration: 2.0,
+                ease: "power1.inOut",
+                onUpdate: () => {
+                    if (tcEl) tcEl.textContent = formatTimecode(frameCounter.frame, 24);
+                }
+            }, 0)
+            .to("#loader-bar", { width: "42%", duration: 0.65, ease: "power2.out" }, 0)
+            .to("#loader-status", { duration: 0.45, text: "Syncing GDGoC REVA & OS Code timelines...", ease: "none" }, 0.1)
+            .to("#loader-bar", { width: "80%", duration: 0.7, ease: "power2.out" }, 0.7)
+            .to("#loader-title", { duration: 0.4, text: "Ready: Ranjan Ravindra Mamadapur", ease: "none" }, 0.8)
+            .to("#loader-status", { duration: 0.4, text: "Export complete • 60FPS Ready", ease: "none" }, 1.2)
+            .to("#loader-bar", {
+                width: "100%",
+                duration: 0.45,
+                ease: "power2.inOut",
+                onComplete: () => setTimeout(finishLoader, 200)
+            }, 1.5);
+
+        // --- 4. Terminal Role Cycler ---
+        const roles = [
+            "Media Team Lead @ GDGoC REVA",
+            "Freelance Video Editor & Designer",
+            "B.Tech CSE • C, Python & Java",
+            "Cinematographer & Content Strategist"
+        ];
+        let roleIndex = 0;
+
+        function cycleRoles() {
+            const typerEl = document.getElementById('role-typer');
+            if (!typerEl) return;
+            roleIndex = (roleIndex + 1) % roles.length;
+            gsap.to(typerEl, {
+                duration: 0.9,
+                text: roles[roleIndex],
+                ease: "none",
+                onComplete: () => setTimeout(cycleRoles, 2200)
+            });
+        }
+
+        // --- 5. Hero & ScrollTrigger Animations ---
+        function initHeroAnim() {
+            const heroTl = gsap.timeline();
+
+            heroTl.to(".hero-content", {
+                y: 0,
+                opacity: 1,
+                duration: 0.9,
+                ease: "power3.out"
+            })
+            .fromTo(".hero-content > *",
+                { y: 20, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, ease: "power2.out" },
+                "-=0.65"
+            );
+
+            setTimeout(cycleRoles, 2000);
+
+            gsap.to(".float-blob-1", {
+                y: -30, x: 25, duration: 6, repeat: -1, yoyo: true, ease: "sine.inOut"
+            });
+            gsap.to(".float-blob-2", {
+                y: 35, x: -25, duration: 7, repeat: -1, yoyo: true, ease: "sine.inOut"
+            });
+
+            ScrollTrigger.refresh();
+        }
+
         gsap.utils.toArray(".section-title").forEach(title => {
-            gsap.fromTo(title, 
-                { opacity: 0, scale: 0.9, y: 30 },
+            gsap.fromTo(title,
+                { opacity: 0, y: 28 },
                 {
-                    scrollTrigger: { 
-                        trigger: title, 
-                        start: "top 85%",
-                        toggleActions: "play none none reverse"
-                    },
-                    opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.5)"
+                    scrollTrigger: { trigger: title, start: "top 88%", toggleActions: "play none none reverse" },
+                    opacity: 1, y: 0, duration: 0.65, ease: "power3.out"
                 }
             );
         });
 
-        // Skills Grid
-        gsap.fromTo(".skill-card", 
-            { opacity: 0, y: 40 },
+        gsap.fromTo(".skill-card",
+            { opacity: 0, y: 36 },
             {
-                scrollTrigger: { trigger: ".skill-card", start: "top 85%" },
-                opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power3.out"
+                scrollTrigger: { trigger: "#skills", start: "top 80%" },
+                opacity: 1, y: 0, duration: 0.65, stagger: 0.12, ease: "power3.out"
             }
         );
 
-        // Experience Timeline
+        gsap.fromTo(".cut-card",
+            { opacity: 0, y: 24 },
+            {
+                scrollTrigger: { trigger: "#edits", start: "top 82%" },
+                opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: "power2.out"
+            }
+        );
+
         gsap.utils.toArray(".exp-card").forEach((card, i) => {
-            gsap.fromTo(card, 
-                { opacity: 0, x: -30 },
+            gsap.fromTo(card,
+                { opacity: 0, x: -28 },
                 {
-                    scrollTrigger: { trigger: card, start: "top 85%" },
-                    opacity: 1, x: 0, duration: 0.7, ease: "power2.out", delay: i * 0.1
+                    scrollTrigger: { trigger: card, start: "top 86%" },
+                    opacity: 1, x: 0, duration: 0.65, ease: "power2.out", delay: i * 0.08
                 }
             );
         });
 
-        // Education Cards
-        gsap.fromTo(".edu-card", 
+        gsap.fromTo(".edu-card",
             { opacity: 0, y: 30 },
             {
-                scrollTrigger: { trigger: ".edu-card", start: "top 85%" },
-                opacity: 1, y: 0, duration: 0.6, stagger: 0.2, ease: "power2.out"
+                scrollTrigger: { trigger: "#education", start: "top 82%" },
+                opacity: 1, y: 0, duration: 0.65, stagger: 0.15, ease: "power2.out"
             }
         );
-        
-        // Education Icon Hovers via JS (Adding extra interaction)
-        const eduCards = document.querySelectorAll('.edu-card');
-        eduCards.forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                const icon = card.querySelector('.edu-icon');
-                if(icon) icon.classList.replace('text-gray-500', 'text-neonCyan');
+
+        gsap.to(".social-icon", {
+            scrollTrigger: { trigger: "#contact", start: "top 88%" },
+            opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "back.out(1.8)"
+        });
+
+        // --- 6. Live Scroll-Synced NLE Playhead & Scene Tracker ---
+        const liveTcEl = document.getElementById('live-tc');
+        const liveSceneEl = document.getElementById('live-scene');
+        const nleProgressEl = document.getElementById('nle-progress');
+        const sceneSections = document.querySelectorAll('[data-scene]');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+
+            if (nleProgressEl) {
+                nleProgressEl.style.width = `${progress * 100}%`;
+            }
+            if (liveTcEl) {
+                liveTcEl.textContent = formatTimecode(progress * 7200, 60);
+            }
+
+            sceneSections.forEach(sec => {
+                const rect = sec.getBoundingClientRect();
+                if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= 100) {
+                    if (liveSceneEl) liveSceneEl.textContent = sec.getAttribute('data-scene');
+                }
             });
-            card.addEventListener('mouseleave', () => {
-                const icon = card.querySelector('.edu-icon');
-                if(icon) icon.classList.replace('text-neonCyan', 'text-gray-500');
+        }, { passive: true });
+
+        // --- 7. Interactive Selected Cuts Filter ---
+        const cutBtns = document.querySelectorAll('.cut-filter-btn');
+        const cutCards = document.querySelectorAll('.cut-card');
+
+        cutBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cat = btn.getAttribute('data-cut');
+                cutBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                cutCards.forEach(card => {
+                    const cardCat = card.getAttribute('data-cut-cat');
+                    if (cat === 'all' || cat === cardCat) {
+                        card.style.display = 'flex';
+                        gsap.fromTo(card, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 });
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                ScrollTrigger.refresh();
             });
         });
 
-        // Social Icons
-        gsap.to(".social-icon", {
-            scrollTrigger: { trigger: "#contact", start: "top 90%" },
-            opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "back.out(2)"
+        // --- 8. Software Dev -> GitHub Footer Redirect Highlight ---
+        const devToGithubLinks = document.querySelectorAll('a[href="#contact-github"]');
+        devToGithubLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const ghEl = document.getElementById('contact-github');
+                const ghBox = ghEl ? ghEl.querySelector('.github-box') : null;
+                if (ghEl) {
+                    ghEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                if (ghBox) {
+                    ghBox.classList.add('github-highlight');
+                    setTimeout(() => ghBox.classList.remove('github-highlight'), 1800);
+                }
+            });
         });
+
+        // --- 9. Interactive Experience Track Filter ---
+        const filterBtns = document.querySelectorAll('.exp-filter-btn');
+        const expCards = document.querySelectorAll('.exp-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gBlue', 'text-white');
+                    b.classList.add('m3-card');
+                });
+                btn.classList.add('bg-gBlue', 'text-white');
+                btn.classList.remove('m3-card');
+
+                expCards.forEach(card => {
+                    const org = card.getAttribute('data-org');
+                    if (filter === 'all' || org === filter) {
+                        card.style.display = 'block';
+                        gsap.fromTo(card, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 });
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                ScrollTrigger.refresh();
+            });
+        });
+
 
     </script>
 </body>
